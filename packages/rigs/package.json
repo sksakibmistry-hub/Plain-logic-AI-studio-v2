@@ -1,0 +1,25 @@
+{
+  "name": "@plain-logic/rigs",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@plain-logic/core": "workspace:*",
+    "@remotion/paths": "4.0.553",
+    "@remotion/shapes": "4.0.553",
+    "react": "^19.3.1",
+    "remotion": "4.0.553"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "typescript": "^5.8.3",
+    "vitest": "^5.1.2"
+  }
+}

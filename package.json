@@ -1,0 +1,19 @@
+{
+  "name": "plain-logic-studio-v2",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@12.22.0",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @plain-logic/studio-preview dev",
+    "build": "pnpm -r --workspace-concurrency=1 build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3",
+    "vitest": "^5.1.2"
+  }
+}
