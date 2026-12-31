@@ -1,5 +1,6 @@
 import React from 'react';
 import { PLAIN_LOGIC_THEME } from '@plain-logic/core';
+import { Img, staticFile } from 'remotion';
 import { useScenePalette } from '../../ParallaxStage';
 
 /**
@@ -11,7 +12,7 @@ export const StyleFilterDefs: React.FC = () => (
       <feDropShadow dx="0" dy="16" stdDeviation="16" floodColor="#5B46A8" floodOpacity="0.22" />
     </filter>
     <filter id="cleanShadow" x="-20%" y="-20%" width="140%" height="150%">
-      <feDropShadow dx="0" dy="10" stdDeviation="12" floodColor="#0F172A" floodOpacity="0.10" />
+      <feDropShadow dx="0" dy="10" stdDeviation="12" floodColor="#0F172A" floodOpacity="0.12" />
     </filter>
     <filter id="paperShadow" x="-20%" y="-20%" width="150%" height="160%">
       <feDropShadow dx="0" dy="10" stdDeviation="9" floodColor="#574730" floodOpacity="0.20" />
@@ -39,16 +40,107 @@ export const StyleFilterDefs: React.FC = () => (
       <stop offset="55%" stopColor="#F97316" />
       <stop offset="100%" stopColor="#C2410C" />
     </radialGradient>
-    <radialGradient id="soft3dEmeraldOrb" cx="35%" cy="30%" r="70%">
-      <stop offset="0%" stopColor="#A7F3D0" />
-      <stop offset="55%" stopColor="#10B981" />
-      <stop offset="100%" stopColor="#047857" />
-    </radialGradient>
   </defs>
 );
 
 /**
- * Floating lavender-white rounded isometric tile pedestal (matching Isometric Illustration reference).
+ * Framed documentary photograph or custom PNG/JPG illustration rendered with Remotion <Img>
+ * so headless Chromium always awaits asset decode, plus gentle Ken Burns motion.
+ */
+export const MediaFrame: React.FC<{
+  src: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  borderRadius?: number;
+  zoom?: number;
+  panX?: number;
+  panY?: number;
+  opacity?: number;
+  borderColor?: string;
+  shadow?: string;
+}> = ({
+  src,
+  x,
+  y,
+  width,
+  height,
+  borderRadius = 24,
+  zoom = 1.04,
+  panX = 0,
+  panY = 0,
+  opacity = 1,
+  borderColor = 'rgba(148, 163, 184, 0.35)',
+  shadow = '0 20px 44px rgba(15, 23, 42, 0.16)',
+}) => (
+  <div
+    style={{
+      position: 'absolute',
+      left: x,
+      top: y,
+      width,
+      height,
+      borderRadius,
+      overflow: 'hidden',
+      opacity,
+      border: `2.5px solid ${borderColor}`,
+      boxShadow: shadow,
+      backgroundColor: '#0F172A',
+    }}
+  >
+    <Img
+      src={staticFile(src)}
+      style={{
+        width: '100%',
+        height: '100%',
+        objectFit: 'cover',
+        transform: `translate3d(${panX}px, ${panY}px, 0) scale(${zoom})`,
+        transformOrigin: '50% 50%',
+      }}
+    />
+  </div>
+);
+
+/**
+ * Soft 3D transparent Fluent Emoji sprite rendered via Remotion <Img> with optional floating motion.
+ */
+export const EmojiSprite: React.FC<{
+  name: string;
+  cx: number;
+  cy: number;
+  size: number;
+  scale?: number;
+  opacity?: number;
+  rotateDeg?: number;
+}> = ({ name, cx, cy, size, scale = 1, opacity = 1, rotateDeg = 0 }) => (
+  <div
+    style={{
+      position: 'absolute',
+      left: cx - size / 2,
+      top: cy - size / 2,
+      width: size,
+      height: size,
+      opacity,
+      transform: `scale(${scale}) rotate(${rotateDeg}deg)`,
+      transformOrigin: '50% 50%',
+      pointerEvents: 'none',
+      filter: 'drop-shadow(0 12px 18px rgba(76, 29, 149, 0.18))',
+    }}
+  >
+    <Img
+      src={staticFile(`emojis/${name}.png`)}
+      style={{
+        width: '100%',
+        height: '100%',
+        objectFit: 'contain',
+      }}
+    />
+  </div>
+);
+
+/**
+ * Floating lavender-white rounded isometric tile pedestal.
  */
 export const IsoPedestal: React.FC<{
   cx: number;

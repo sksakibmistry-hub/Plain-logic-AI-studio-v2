@@ -102,6 +102,7 @@ export const Ep01RenewableEnergy: React.FC = () => {
         return (
           <Sequence key={scene.id} from={from} durationInFrames={durationInFrames}>
             <SceneEnvelope
+              transition={scene.transition}
               isFirst={index === 0}
               isLast={index === EP01_SCHEDULE.length - 1}
             >

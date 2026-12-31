@@ -10,6 +10,14 @@ export const VisualStyleSchema = z.enum([
   'hand-drawn',
 ]);
 
+export const TransitionTypeSchema = z.enum([
+  'crossfade',
+  'slide-left',
+  'slide-up',
+  'zoom-through',
+  'wipe-right',
+]);
+
 export const RigTypeSchema = z.enum([
   'parallax-stage',
   'engineering-cutaway',
@@ -50,6 +58,7 @@ export const SceneSchema = z.object({
   learningGoal: z.string().min(1).max(200),
   rigType: RigTypeSchema,
   visualStyle: VisualStyleSchema.default('white-on-navy'),
+  transition: TransitionTypeSchema.default('crossfade'),
   durationSec: z.number().positive().max(180),
   camera: SceneCameraSchema.default({
     startZoom: 1,
@@ -72,6 +81,8 @@ export const EpisodeManifestSchema = z.object({
   scenes: z.array(SceneSchema).min(1),
 });
 
+export type VisualStyle = z.infer<typeof VisualStyleSchema>;
+export type TransitionType = z.infer<typeof TransitionTypeSchema>;
 export type RigType = z.infer<typeof RigTypeSchema>;
 export type CalloutPinSpec = z.infer<typeof CalloutPinSchema>;
 export type SceneCameraSpec = z.infer<typeof SceneCameraSchema>;

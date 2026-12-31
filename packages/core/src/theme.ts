@@ -1,13 +1,7 @@
 /**
  * Shared visual identity tokens and per-style palettes for Plain Logic documentary compositions.
  */
-export type VisualStyle =
-  | 'white-on-navy'
-  | 'classic-clean'
-  | 'isometric'
-  | 'cut-paper'
-  | 'soft-3d-purple'
-  | 'hand-drawn';
+import type { VisualStyle } from './schema';
 
 export interface StylePalette {
   isDark: boolean;
