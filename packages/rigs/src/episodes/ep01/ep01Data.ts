@@ -20,6 +20,7 @@ export const EP01_MANIFEST: EpisodeManifest = EpisodeManifestSchema.parse({
       primaryAction: 'Cable snaps in and sends cyan energy pulses filling the battery',
       learningGoal: 'Anchor the electricity mystery in an everyday moment',
       rigType: 'mechanism-demo',
+      visualStyle: 'soft-3d-purple',
       durationSec: 5,
       camera: { startZoom: 1, endZoom: 1.07, startX: 0, startY: 0, endX: -14, endY: -4 },
       callouts: [],
@@ -31,6 +32,7 @@ export const EP01_MANIFEST: EpisodeManifest = EpisodeManifestSchema.parse({
       primaryAction: 'Current packets travel from an energy-conversion machine to the house',
       learningGoal: 'Show that outlets deliver electricity converted elsewhere',
       rigType: 'parallax-stage',
+      visualStyle: 'isometric',
       durationSec: 9,
       camera: { startZoom: 1.08, endZoom: 0.98, startX: 48, startY: 0, endX: -28, endY: 0 },
       callouts: [
@@ -44,6 +46,7 @@ export const EP01_MANIFEST: EpisodeManifest = EpisodeManifestSchema.parse({
       primaryAction: 'Coal/gas recedes as Sun, Wind, Water, Earth, and Ocean illuminate',
       learningGoal: 'Introduce renewable sources and hint at their interconnections',
       rigType: 'mechanism-demo',
+      visualStyle: 'cut-paper',
       durationSec: 20,
       camera: { startZoom: 1.04, endZoom: 0.98, startX: 0, startY: 6, endX: 0, endY: -6 },
       callouts: [],
@@ -55,6 +58,7 @@ export const EP01_MANIFEST: EpisodeManifest = EpisodeManifestSchema.parse({
       primaryAction: 'Sun rises and directs photon rays onto tilted solar arrays',
       learningGoal: 'Connect everyday sunlight on roofs to solar power capture',
       rigType: 'parallax-stage',
+      visualStyle: 'classic-clean',
       durationSec: 14,
       camera: { startZoom: 1, endZoom: 1.16, startX: -10, startY: 8, endX: 18, endY: -12 },
       callouts: [
@@ -68,6 +72,7 @@ export const EP01_MANIFEST: EpisodeManifest = EpisodeManifestSchema.parse({
       primaryAction: 'Photons energize electrons to flow directly without a spinning turbine',
       learningGoal: 'Demonstrate direct light-to-electricity conversion at the cell level',
       rigType: 'engineering-cutaway',
+      visualStyle: 'white-on-navy',
       durationSec: 15,
       camera: { startZoom: 0.98, endZoom: 1.06, startX: -12, startY: 0, endX: 14, endY: 0 },
       callouts: [
@@ -82,6 +87,7 @@ export const EP01_MANIFEST: EpisodeManifest = EpisodeManifestSchema.parse({
       primaryAction: 'Mirrors angle inward concentrating solar heat at the tower peak',
       learningGoal: 'Contrast thermal mirror stations with photovoltaic panels',
       rigType: 'parallax-stage',
+      visualStyle: 'isometric',
       durationSec: 8,
       camera: { startZoom: 1, endZoom: 1.1, startX: 0, startY: 16, endX: 0, endY: -18 },
       callouts: [
@@ -95,6 +101,7 @@ export const EP01_MANIFEST: EpisodeManifest = EpisodeManifestSchema.parse({
       primaryAction: 'Clouds and sunset dim incoming rays while the live meter drops',
       learningGoal: 'Show why solar alone cannot cover night or heavy cloud cover',
       rigType: 'mechanism-demo',
+      visualStyle: 'classic-clean',
       durationSec: 8,
       camera: { startZoom: 1.06, endZoom: 0.98, startX: 0, startY: 0, endX: 0, endY: 8 },
       callouts: [],
@@ -106,6 +113,7 @@ export const EP01_MANIFEST: EpisodeManifest = EpisodeManifestSchema.parse({
       primaryAction: 'Warm air rises over heated ground as cooler air rushes across as wind',
       learningGoal: 'Reveal the solar-thermal origin of global wind',
       rigType: 'animated-map',
+      visualStyle: 'hand-drawn',
       durationSec: 20,
       camera: { startZoom: 0.98, endZoom: 1.05, startX: -24, startY: 0, endX: 24, endY: 0 },
       callouts: [
@@ -120,6 +128,7 @@ export const EP01_MANIFEST: EpisodeManifest = EpisodeManifestSchema.parse({
       primaryAction: 'Airflow spins huge blades that drive internal generator coils',
       learningGoal: 'Explain mechanical-to-electrical conversion inside a wind turbine',
       rigType: 'engineering-cutaway',
+      visualStyle: 'white-on-navy',
       durationSec: 8,
       camera: { startZoom: 0.98, endZoom: 1.12, startX: -12, startY: 4, endX: 16, endY: -8 },
       callouts: [
@@ -134,6 +143,7 @@ export const EP01_MANIFEST: EpisodeManifest = EpisodeManifestSchema.parse({
       primaryAction: 'Camera glides from hills to sea as gusts accelerate then calm',
       learningGoal: 'Show wind farm scale and real-world speed variability',
       rigType: 'parallax-stage',
+      visualStyle: 'isometric',
       durationSec: 16,
       camera: { startZoom: 1, endZoom: 1.04, startX: -48, startY: 0, endX: 48, endY: 0 },
       callouts: [],
@@ -145,6 +155,7 @@ export const EP01_MANIFEST: EpisodeManifest = EpisodeManifestSchema.parse({
       primaryAction: 'Vapor rises from ocean, condenses into rain, and flows downhill',
       learningGoal: 'Connect hydro energy back to the Sun-driven water cycle',
       rigType: 'animated-map',
+      visualStyle: 'classic-clean',
       durationSec: 17,
       camera: { startZoom: 0.98, endZoom: 1.06, startX: 30, startY: 0, endX: -24, endY: 6 },
       callouts: [
@@ -159,6 +170,7 @@ export const EP01_MANIFEST: EpisodeManifest = EpisodeManifestSchema.parse({
       primaryAction: 'Water plunges down the penstock, spins turbine, then contrasts run-of-river',
       learningGoal: 'Demonstrate gravitational hydro generation and dam vs. river designs',
       rigType: 'engineering-cutaway',
+      visualStyle: 'white-on-navy',
       durationSec: 24,
       camera: { startZoom: 1, endZoom: 1.08, startX: -14, startY: 0, endX: 12, endY: 4 },
       callouts: [
@@ -173,6 +185,7 @@ export const EP01_MANIFEST: EpisodeManifest = EpisodeManifestSchema.parse({
       primaryAction: 'Waterline rises beside shore homes while fish turn back at the barrier',
       learningGoal: 'Illustrate ecological and social impacts of large dams',
       rigType: 'animated-map',
+      visualStyle: 'cut-paper',
       durationSec: 5,
       camera: { startZoom: 1.04, endZoom: 0.98, startX: 0, startY: 0, endX: 0, endY: 6 },
       callouts: [],
@@ -184,6 +197,7 @@ export const EP01_MANIFEST: EpisodeManifest = EpisodeManifestSchema.parse({
       primaryAction: 'Sunlight fuels plant growth and branches into usable organic feedstocks',
       learningGoal: 'Show biomass as solar energy stored chemically in organic matter',
       rigType: 'mechanism-demo',
+      visualStyle: 'cut-paper',
       durationSec: 19,
       camera: { startZoom: 0.98, endZoom: 1.06, startX: -10, startY: 12, endX: 10, endY: -8 },
       callouts: [],
@@ -195,6 +209,7 @@ export const EP01_MANIFEST: EpisodeManifest = EpisodeManifestSchema.parse({
       primaryAction: 'Left chamber burns biomass for steam; right microbes release rising biogas',
       learningGoal: 'Distinguish thermal burning from biological anaerobic digestion',
       rigType: 'engineering-cutaway',
+      visualStyle: 'classic-clean',
       durationSec: 17,
       camera: { startZoom: 1, endZoom: 1.05, startX: -20, startY: 0, endX: 20, endY: 0 },
       callouts: [
@@ -209,6 +224,7 @@ export const EP01_MANIFEST: EpisodeManifest = EpisodeManifestSchema.parse({
       primaryAction: 'Smoke plumes rise while diverse forest shifts to uniform fuel rows',
       learningGoal: 'Explain why unmanaged biomass still carries pollution and land risks',
       rigType: 'parallax-stage',
+      visualStyle: 'hand-drawn',
       durationSec: 11,
       camera: { startZoom: 1.05, endZoom: 0.97, startX: 0, startY: -8, endX: 0, endY: 14 },
       callouts: [],
@@ -220,6 +236,7 @@ export const EP01_MANIFEST: EpisodeManifest = EpisodeManifestSchema.parse({
       primaryAction: 'Camera descends below the surface to show hot rocks feeding a steam well',
       learningGoal: 'Show geothermal heat originates inside Earth rather than from the Sun',
       rigType: 'engineering-cutaway',
+      visualStyle: 'white-on-navy',
       durationSec: 25,
       camera: { startZoom: 1, endZoom: 1.07, startX: 0, startY: -22, endX: 0, endY: 16 },
       callouts: [
@@ -234,6 +251,7 @@ export const EP01_MANIFEST: EpisodeManifest = EpisodeManifestSchema.parse({
       primaryAction: 'Sky cycles day to night while power stays steady; drill probes deep strata',
       learningGoal: 'Contrast reliable 24/7 baseload output with deep-drilling difficulty',
       rigType: 'engineering-cutaway',
+      visualStyle: 'classic-clean',
       durationSec: 18,
       camera: { startZoom: 1, endZoom: 1.06, startX: 0, startY: -10, endX: 0, endY: 12 },
       callouts: [
@@ -247,6 +265,7 @@ export const EP01_MANIFEST: EpisodeManifest = EpisodeManifestSchema.parse({
       primaryAction: 'Orbital tidal pull transitions into underwater currents spinning a turbine',
       learningGoal: 'Show lunar gravity causes predictable tides harnessed underwater',
       rigType: 'animated-map',
+      visualStyle: 'soft-3d-purple',
       durationSec: 34,
       camera: { startZoom: 1.02, endZoom: 1.08, startX: -12, startY: 0, endX: 14, endY: 6 },
       callouts: [
@@ -260,6 +279,7 @@ export const EP01_MANIFEST: EpisodeManifest = EpisodeManifestSchema.parse({
       primaryAction: 'Wind drives waves lifting a buoy, then reveals deep cold vs. warm surface',
       learningGoal: 'Explain wave energy, OTEC temperature difference, and high scale costs',
       rigType: 'mechanism-demo',
+      visualStyle: 'soft-3d-purple',
       durationSec: 32,
       camera: { startZoom: 0.98, endZoom: 1.05, startX: -16, startY: -10, endX: 12, endY: 14 },
       callouts: [
@@ -273,6 +293,7 @@ export const EP01_MANIFEST: EpisodeManifest = EpisodeManifestSchema.parse({
       primaryAction: 'Water splits into H₂/O₂, stores in tank, and turns emerald with renewables',
       learningGoal: 'Clarify hydrogen is a rechargeable energy carrier, not a primary source',
       rigType: 'mechanism-demo',
+      visualStyle: 'soft-3d-purple',
       durationSec: 38,
       camera: { startZoom: 0.98, endZoom: 1.06, startX: 0, startY: 8, endX: 0, endY: -6 },
       callouts: [
@@ -287,6 +308,7 @@ export const EP01_MANIFEST: EpisodeManifest = EpisodeManifestSchema.parse({
       primaryAction: 'Variable sources balance each other through storage to keep city lights steady',
       learningGoal: 'Show why combining sources + storage creates reliable clean power',
       rigType: 'animated-map',
+      visualStyle: 'isometric',
       durationSec: 27,
       camera: { startZoom: 1.06, endZoom: 0.97, startX: 0, startY: 6, endX: 0, endY: -6 },
       callouts: [
@@ -300,6 +322,7 @@ export const EP01_MANIFEST: EpisodeManifest = EpisodeManifestSchema.parse({
       primaryAction: 'Energy streams trace from rooftop, turbine, and dam into the glowing phone',
       learningGoal: 'Close the story loop connecting everyday power back to nature',
       rigType: 'parallax-stage',
+      visualStyle: 'classic-clean',
       durationSec: 544 / 30,
       camera: { startZoom: 0.98, endZoom: 1.05, startX: -10, startY: 0, endX: 8, endY: -4 },
       callouts: [],

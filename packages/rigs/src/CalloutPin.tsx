@@ -6,6 +6,7 @@ import {
   VIDEO_CONFIG,
   type CalloutPinSpec,
 } from '@plain-logic/core';
+import { useScenePalette } from './ParallaxStage';
 
 export interface CalloutPinProps {
   callout: CalloutPinSpec;
@@ -22,14 +23,17 @@ const DIRECTION_OFFSETS: Record<CalloutPinSpec['direction'], { dx: number; dy: n
 
 /**
  * Minimalist leader-line callout anchored in 1920x1080 SVG coordinates.
+ * Automatically adapts ink and anchor contrast to light or dark scene backgrounds.
  */
 export const CalloutPin: React.FC<CalloutPinProps> = ({
   callout,
   appearAtFrame,
-  accentColor = PLAIN_LOGIC_THEME.colors.accentCyan,
+  accentColor,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const palette = useScenePalette();
+  const resolvedAccent = accentColor ?? palette.accentPrimary;
 
   const progress = spring({
     frame: Math.max(0, frame - appearAtFrame),
@@ -52,12 +56,19 @@ export const CalloutPin: React.FC<CalloutPinProps> = ({
 
   return (
     <g opacity={progress}>
-      <circle cx={x} cy={y} r={14 * progress} fill={accentColor} opacity={0.22} />
-      <circle cx={x} cy={y} r={6} fill={accentColor} stroke="#0B1220" strokeWidth={2.5} />
+      <circle cx={x} cy={y} r={14 * progress} fill={resolvedAccent} opacity={0.22} />
+      <circle
+        cx={x}
+        cy={y}
+        r={6}
+        fill={resolvedAccent}
+        stroke={palette.isDark ? '#0B1220' : '#FFFFFF'}
+        strokeWidth={2.5}
+      />
       <polyline
         points={`${x},${y} ${elbowX},${elbowY} ${tailX},${elbowY}`}
         fill="none"
-        stroke={accentColor}
+        stroke={resolvedAccent}
         strokeWidth={2.5}
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -66,7 +77,7 @@ export const CalloutPin: React.FC<CalloutPinProps> = ({
         x={labelX}
         y={elbowY + 7}
         textAnchor={textAnchor}
-        fill={PLAIN_LOGIC_THEME.colors.inkPrimary}
+        fill={palette.inkPrimary}
         fontSize={PLAIN_LOGIC_THEME.typography.labelSize}
         fontWeight={600}
         fontFamily={PLAIN_LOGIC_THEME.typography.displayFont}

@@ -1,6 +1,15 @@
 import { z } from 'zod';
 import { secondsToFrames, VIDEO_CONFIG } from './config';
 
+export const VisualStyleSchema = z.enum([
+  'white-on-navy',
+  'classic-clean',
+  'isometric',
+  'cut-paper',
+  'soft-3d-purple',
+  'hand-drawn',
+]);
+
 export const RigTypeSchema = z.enum([
   'parallax-stage',
   'engineering-cutaway',
@@ -40,6 +49,7 @@ export const SceneSchema = z.object({
   /** Clear explanatory purpose for the viewer. */
   learningGoal: z.string().min(1).max(200),
   rigType: RigTypeSchema,
+  visualStyle: VisualStyleSchema.default('white-on-navy'),
   durationSec: z.number().positive().max(180),
   camera: SceneCameraSchema.default({
     startZoom: 1,

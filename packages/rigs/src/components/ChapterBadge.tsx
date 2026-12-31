@@ -1,6 +1,7 @@
 import React from 'react';
 import { PLAIN_LOGIC_THEME, SPRING_PRESETS, progressInRange } from '@plain-logic/core';
 import { spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import { useScenePalette } from '../ParallaxStage';
 
 export interface ChapterBadgeProps {
   chapterNumber: string;
@@ -9,15 +10,17 @@ export interface ChapterBadgeProps {
 }
 
 /**
- * Restrained top-left documentary chapter marker that settles quietly after introducing a topic.
+ * Restrained top-left documentary chapter marker that adapts automatically to light/dark themes.
  */
 export const ChapterBadge: React.FC<ChapterBadgeProps> = ({
   chapterNumber,
   label,
-  accentColor = PLAIN_LOGIC_THEME.colors.accentCyan,
+  accentColor,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const palette = useScenePalette();
+  const resolvedAccent = accentColor ?? palette.accentPrimary;
 
   const enter = spring({
     frame,
@@ -25,9 +28,8 @@ export const ChapterBadge: React.FC<ChapterBadgeProps> = ({
     config: SPRING_PRESETS.documentaryCamera,
   });
 
-  // Prominent during initial 3.2s chapter intro, then settles to an unobtrusive corner watermark
   const settle = progressInRange(frame, Math.round(3.2 * fps), Math.round(0.8 * fps));
-  const opacity = enter * (1 - settle * 0.55);
+  const opacity = enter * (1 - settle * 0.45);
 
   return (
     <div
@@ -48,7 +50,7 @@ export const ChapterBadge: React.FC<ChapterBadgeProps> = ({
           width: 4,
           height: 28,
           borderRadius: 2,
-          backgroundColor: accentColor,
+          backgroundColor: resolvedAccent,
         }}
       />
       <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
@@ -56,9 +58,10 @@ export const ChapterBadge: React.FC<ChapterBadgeProps> = ({
           style={{
             fontFamily: PLAIN_LOGIC_THEME.typography.monoFont,
             fontSize: 13,
+            fontWeight: 700,
             letterSpacing: '0.16em',
             textTransform: 'uppercase',
-            color: accentColor,
+            color: resolvedAccent,
           }}
         >
           Plain Logic · {chapterNumber}
@@ -67,8 +70,8 @@ export const ChapterBadge: React.FC<ChapterBadgeProps> = ({
           style={{
             fontFamily: PLAIN_LOGIC_THEME.typography.displayFont,
             fontSize: 22,
-            fontWeight: 600,
-            color: PLAIN_LOGIC_THEME.colors.inkPrimary,
+            fontWeight: 700,
+            color: palette.inkPrimary,
           }}
         >
           {label}

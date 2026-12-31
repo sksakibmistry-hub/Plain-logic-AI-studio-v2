@@ -165,35 +165,39 @@ Every visual should have an educational purpose.
 
 ## 5. Visual Art Styles
 
-You have **SIX** primary visual styles. Choose the right one according to the subject and the explanation. Never force every style into every video.
+You have **SEVEN** primary visual styles. Choose the right style and background for what the audio is explaining at each moment—do not lock an entire video onto a dark navy background when pure white (`#FFFFFF`), warm paper, or soft lavender communicates the explanation better.
 
 ### Style A — White on Navy
-- **Appearance:** Pure white objects and diagrams; deep navy backgrounds; strong contrast; clean technical lines; controlled highlights; professional technical-documentary appearance.
-- **Use for:** Engineering, technical explanations, mechanical systems, important diagrams, processes and comparisons.
+- **Appearance:** Pure white objects and diagrams; deep navy backgrounds (`#0B1220`); strong contrast; clean technical lines; controlled highlights; professional technical-documentary appearance.
+- **Use for:** Engineering cutaways, electrical/mechanical internals, subterranean Earth strata, and technical blueprints.
 
-### Style B — Soft 3D
-- **Appearance:** Smooth rounded objects; soft shadows; gentle gradients; beautiful highlights; convincing depth; premium 3D-illustration appearance; clean, friendly objects.
-- **Use for:** Everyday objects, machines, energy concepts, technology, visual metaphors, isolated objects and 3D emoji-style illustrations.
+### Style B — Soft 3D / Soft 3D Purple
+- **Appearance:** Smooth rounded objects; soft shadows; gentle specular gradients; soft lavender-mist (`#EAE6F5`) or clean bright backgrounds; convincing depth; glossy 3D-illustration appearance.
+- **Use for:** Everyday devices, energy molecules/carriers, waves/tides, machines, technology, visual metaphors, and isolated 3D-style illustrations.
 - **IMPORTANT:** Soft 3D describes the visual appearance of the illustration. It does NOT mean creating actual 3D animated scenes. Use layered 2D animation.
 
 ### Style C — Classic Clean
-- **Appearance:** Crisp shapes; simple compositions; carefully selected colours; excellent spacing; clean typography; minimal distractions.
-- **Use for:** Simple explanations, diagrams, comparisons, educational information.
+- **Appearance:** Pure white (`#FFFFFF`) or clean off-white canvas; crisp rounded shapes with fine dark outlines; warm pastel fills; delicate leader arrows; simple compositions; excellent spacing; clean typography.
+- **Use for:** Scientific explanations, cycles, comparisons, everyday objects, and clear educational diagrams.
 
 ### Style D — Editorial Flat Vector
 - **Appearance:** High-quality vector illustrations; strong geometric shapes; rich but controlled colours; clear visual hierarchy; modern editorial illustration.
 - **Use for:** Science, geography, nature, educational storytelling, conceptual explanations.
 
 ### Style E — Isometric Illustration
-- **Appearance:** Consistent isometric perspective; layered buildings and structures; detailed but clean environments; clear spatial relationships.
-- **Use for:** Infrastructure, cities, buildings, engineering systems, factories, transport networks.
+- **Appearance:** Pure crisp white (`#FFFFFF`) background; consistent isometric perspective; floating rounded pedestals with soft shadows; detailed clean buildings and structures; dotted connector paths; clear spatial relationships.
+- **Use for:** Infrastructure, power grids, cities, buildings, engineering systems, wind farms, factories, and transport networks.
 
 ### Style F — Cut Paper Collage
-- **Appearance:** Layered paper shapes; soft shadows; visible depth; distinctive cut-out objects; creative editorial compositions.
-- **Use for:** Environmental topics, conceptual storytelling, abstract explanations, visual comparisons.
+- **Appearance:** Warm cream paper background (`#FAF5E8`); layered torn/deckle-edge paper islands; soft drop shadows; visible depth; earthy cut-out objects; creative editorial compositions.
+- **Use for:** Environmental topics, nature/plants, ecological trade-offs, conceptual storytelling, and visual comparisons.
+
+### Style G — Hand-Drawn Education
+- **Appearance:** Bright crisp white or warm sketchpad background (`#FFFDF8`); organic hand-inked charcoal strokes; soft marker highlight washes; intuitive whiteboard-style diagrams.
+- **Use for:** Atmospheric physics, cause-and-effect sketches, natural cycles, and intuitive step-by-step explanations.
 
 ### Art Direction Rules
-Choose one dominant art direction for the video. Other styles can be introduced when necessary, but style changes must feel intentional.
+Select the visual style and background that best fits each narration section while keeping typography, proportions, and ease-in/ease-out transitions cohesive across the video.
 
 Maintain consistency in:
 - Colour palette

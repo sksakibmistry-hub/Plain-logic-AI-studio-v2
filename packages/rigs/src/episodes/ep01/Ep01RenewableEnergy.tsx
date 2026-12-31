@@ -3,7 +3,6 @@ import { secondsToFrames, VIDEO_CONFIG, type SceneSpec } from '@plain-logic/core
 import { AbsoluteFill, Sequence } from 'remotion';
 import { AudioTrackLayer } from '../../components/AudioTrackLayer';
 import { SceneEnvelope } from '../../components/SceneEnvelope';
-import { SubtitleBar } from '../../components/SubtitleBar';
 import { EP01_MANIFEST, EP01_SFX_CUES, EP01_SUBTITLES } from './ep01Data';
 import {
   Scene01PhoneHook,
@@ -82,11 +81,12 @@ const EP01_SCHEDULE = buildSchedule(EP01_MANIFEST.scenes);
 
 /**
  * Full Plain Logic Episode 01 composition:
- * 23 story-driven scenes synchronized to voiceover narration, calm original BGM, SFX, and clean subtitles.
+ * Multi-style visual storytelling (Classic Clean, Isometric, Cut Paper Collage, Soft 3D Purple,
+ * Hand-Drawn Education, White on Navy) synced to narration, calm BGM, and SFX (no subtitles).
  */
 export const Ep01RenewableEnergy: React.FC = () => {
   return (
-    <AbsoluteFill style={{ backgroundColor: '#0B1220' }}>
+    <AbsoluteFill style={{ backgroundColor: '#FFFFFF' }}>
       <AudioTrackLayer
         narrationSrc="audio/clean-energy.mp3"
         bgmSrc="audio/bgm-calm-documentary.wav"
@@ -110,8 +110,6 @@ export const Ep01RenewableEnergy: React.FC = () => {
           </Sequence>
         );
       })}
-
-      <SubtitleBar cues={EP01_SUBTITLES} />
     </AbsoluteFill>
   );
 };

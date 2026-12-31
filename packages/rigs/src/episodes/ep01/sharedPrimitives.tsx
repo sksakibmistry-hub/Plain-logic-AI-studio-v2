@@ -1,5 +1,105 @@
 import React from 'react';
 import { PLAIN_LOGIC_THEME } from '@plain-logic/core';
+import { useScenePalette } from '../../ParallaxStage';
+
+/**
+ * Shared SVG filter definitions for Soft 3D depth, Cut-Paper torn edges, and Hand-Drawn ink wobble.
+ */
+export const StyleFilterDefs: React.FC = () => (
+  <defs>
+    <filter id="soft3dShadow" x="-25%" y="-25%" width="150%" height="160%">
+      <feDropShadow dx="0" dy="16" stdDeviation="16" floodColor="#5B46A8" floodOpacity="0.22" />
+    </filter>
+    <filter id="cleanShadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" floodColor="#0F172A" floodOpacity="0.10" />
+    </filter>
+    <filter id="paperShadow" x="-20%" y="-20%" width="150%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="9" floodColor="#574730" floodOpacity="0.20" />
+    </filter>
+    <filter id="paperDeckle" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="7" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+    <filter id="handSketch" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" result="sketchNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="sketchNoise" scale="3" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+    <radialGradient id="soft3dPurpleOrb" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stopColor="#C4B5FD" />
+      <stop offset="55%" stopColor="#7C3AED" />
+      <stop offset="100%" stopColor="#4C1D95" />
+    </radialGradient>
+    <radialGradient id="soft3dCyanOrb" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stopColor="#BAE6FD" />
+      <stop offset="55%" stopColor="#0EA5E9" />
+      <stop offset="100%" stopColor="#0369A1" />
+    </radialGradient>
+    <radialGradient id="soft3dAmberOrb" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stopColor="#FDE68A" />
+      <stop offset="55%" stopColor="#F97316" />
+      <stop offset="100%" stopColor="#C2410C" />
+    </radialGradient>
+    <radialGradient id="soft3dEmeraldOrb" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stopColor="#A7F3D0" />
+      <stop offset="55%" stopColor="#10B981" />
+      <stop offset="100%" stopColor="#047857" />
+    </radialGradient>
+  </defs>
+);
+
+/**
+ * Floating lavender-white rounded isometric tile pedestal (matching Isometric Illustration reference).
+ */
+export const IsoPedestal: React.FC<{
+  cx: number;
+  cy: number;
+  rx?: number;
+  ry?: number;
+  depth?: number;
+  fillTop?: string;
+  fillSide?: string;
+}> = ({
+  cx,
+  cy,
+  rx = 140,
+  ry = 74,
+  depth = 24,
+  fillTop = '#F4F2FC',
+  fillSide = '#DDD7F3',
+}) => (
+  <g transform={`translate(${cx} ${cy})`} filter="url(#soft3dShadow)">
+    <path
+      d={`M ${-rx} 0 L ${-rx} ${depth} A ${rx} ${ry} 0 0 0 ${rx} ${depth} L ${rx} 0 Z`}
+      fill={fillSide}
+    />
+    <ellipse cx={0} cy={0} rx={rx} ry={ry} fill={fillTop} stroke="#E5E0F8" strokeWidth={2} />
+  </g>
+);
+
+/**
+ * Layered cut-paper card with torn/deckle edge aesthetic and soft craft shadow.
+ */
+export const PaperCard: React.FC<{
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  fill?: string;
+}> = ({ x, y, w, h, fill = '#FFFDF7' }) => (
+  <g filter="url(#paperShadow)">
+    <rect
+      x={x}
+      y={y}
+      width={w}
+      height={h}
+      rx={18}
+      fill={fill}
+      stroke="#E6DEC8"
+      strokeWidth={2}
+      filter="url(#paperDeckle)"
+    />
+  </g>
+);
 
 /**
  * Reusable vector Sun with subtle breathing corona rays.
@@ -10,7 +110,8 @@ export const SunDisc: React.FC<{
   r?: number;
   frame: number;
   opacity?: number;
-}> = ({ cx, cy, r = 56, frame, opacity = 1 }) => {
+  outline?: boolean;
+}> = ({ cx, cy, r = 56, frame, opacity = 1, outline = false }) => {
   const pulse = 1 + Math.sin(frame * 0.06) * 0.05;
   const rayRot = frame * 0.25;
   const rayAngles = [0, 45, 90, 135, 180, 225, 270, 315];
@@ -31,11 +132,16 @@ export const SunDisc: React.FC<{
             strokeWidth={3.5}
             strokeLinecap="round"
             transform={`rotate(${a})`}
-            opacity={0.75}
+            opacity={0.85}
           />
         ))}
       </g>
-      <circle r={r} fill={PLAIN_LOGIC_THEME.colors.accentAmber} />
+      <circle
+        r={r}
+        fill={PLAIN_LOGIC_THEME.colors.accentAmber}
+        stroke={outline ? '#1E293B' : 'none'}
+        strokeWidth={outline ? 3 : 0}
+      />
     </g>
   );
 };
@@ -48,8 +154,16 @@ export const WindRotor: React.FC<{
   cy: number;
   bladeLength: number;
   rotationDeg: number;
+  bladeFill?: string;
   strokeColor?: string;
-}> = ({ cx, cy, bladeLength, rotationDeg, strokeColor = PLAIN_LOGIC_THEME.colors.inkPrimary }) => {
+}> = ({
+  cx,
+  cy,
+  bladeLength,
+  rotationDeg,
+  bladeFill = '#F8FAFC',
+  strokeColor = '#1E293B',
+}) => {
   const angles = [0, 120, 240];
   return (
     <g transform={`translate(${cx} ${cy}) rotate(${rotationDeg})`}>
@@ -58,7 +172,7 @@ export const WindRotor: React.FC<{
           key={a}
           transform={`rotate(${a})`}
           d={`M -6 0 C -9 ${-bladeLength * 0.35} -5 ${-bladeLength * 0.78} 0 ${-bladeLength} C 6 ${-bladeLength * 0.75} 8 ${-bladeLength * 0.3} 4 0 Z`}
-          fill="#E2E8F0"
+          fill={bladeFill}
           stroke={strokeColor}
           strokeWidth={2}
         />
@@ -69,7 +183,7 @@ export const WindRotor: React.FC<{
 };
 
 /**
- * Animated electricity packets flowing along a quadratic or polyline path via SVG strokeDashoffset.
+ * Animated electricity/flow packets moving along an SVG path.
  */
 export const EnergyFlowPath: React.FC<{
   d: string;
@@ -85,22 +199,20 @@ export const EnergyFlowPath: React.FC<{
   color = PLAIN_LOGIC_THEME.colors.accentCyan,
   width = 4,
   opacity = 1,
-}) => {
-  return (
-    <g opacity={opacity}>
-      <path d={d} fill="none" stroke={color} strokeWidth={width} strokeOpacity={0.22} strokeLinecap="round" />
-      <path
-        d={d}
-        fill="none"
-        stroke={color}
-        strokeWidth={width}
-        strokeDasharray="16 28"
-        strokeDashoffset={-frame * speed}
-        strokeLinecap="round"
-      />
-    </g>
-  );
-};
+}) => (
+  <g opacity={opacity}>
+    <path d={d} fill="none" stroke={color} strokeWidth={width} strokeOpacity={0.22} strokeLinecap="round" />
+    <path
+      d={d}
+      fill="none"
+      stroke={color}
+      strokeWidth={width}
+      strokeDasharray="16 28"
+      strokeDashoffset={-frame * speed}
+      strokeLinecap="round"
+    />
+  </g>
+);
 
 /**
  * Soft vector cloud shape positioned at (cx, cy).
@@ -110,18 +222,21 @@ export const CloudVector: React.FC<{
   cy: number;
   scale?: number;
   fill?: string;
+  stroke?: string;
   opacity?: number;
-}> = ({ cx, cy, scale = 1, fill = '#94A3B8', opacity = 0.85 }) => (
+}> = ({ cx, cy, scale = 1, fill = '#94A3B8', stroke = 'none', opacity = 0.88 }) => (
   <g transform={`translate(${cx} ${cy}) scale(${scale})`} opacity={opacity}>
     <path
       d="M -90 25 C -115 25 -132 5 -125 -18 C -118 -40 -95 -48 -76 -40 C -64 -70 -26 -82 6 -66 C 24 -76 58 -68 68 -42 C 94 -46 118 -26 116 0 C 114 18 98 25 80 25 Z"
       fill={fill}
+      stroke={stroke}
+      strokeWidth={stroke === 'none' ? 0 : 2.5}
     />
   </g>
 );
 
 /**
- * Minimalist horizontal output bar used in intermittency & grid balance scenes.
+ * Theme-aware horizontal output gauge for intermittency & grid balance scenes.
  */
 export const OutputMeter: React.FC<{
   x: number;
@@ -136,9 +251,12 @@ export const OutputMeter: React.FC<{
   width = 260,
   label,
   ratio,
-  color = PLAIN_LOGIC_THEME.colors.accentCyan,
+  color,
 }) => {
+  const palette = useScenePalette();
+  const resolvedColor = color ?? palette.accentPrimary;
   const clamped = Math.max(0, Math.min(1, ratio));
+
   return (
     <g transform={`translate(${x} ${y})`}>
       <rect
@@ -147,15 +265,17 @@ export const OutputMeter: React.FC<{
         width={width}
         height={64}
         rx={12}
-        fill="rgba(15, 23, 42, 0.82)"
-        stroke="rgba(148, 163, 184, 0.25)"
-        strokeWidth={1.5}
+        fill={palette.isDark ? 'rgba(15, 23, 42, 0.84)' : '#FFFFFF'}
+        stroke={palette.isDark ? 'rgba(148, 163, 184, 0.28)' : 'rgba(15, 23, 42, 0.16)'}
+        strokeWidth={1.8}
+        filter={palette.isDark ? undefined : 'url(#cleanShadow)'}
       />
       <text
         x={16}
         y={25}
-        fill={PLAIN_LOGIC_THEME.colors.inkMuted}
+        fill={palette.inkMuted}
         fontSize={14}
+        fontWeight={600}
         fontFamily={PLAIN_LOGIC_THEME.typography.monoFont}
         letterSpacing="0.08em"
       >
@@ -165,15 +285,22 @@ export const OutputMeter: React.FC<{
         x={width - 16}
         y={25}
         textAnchor="end"
-        fill={color}
+        fill={resolvedColor}
         fontSize={15}
         fontWeight={700}
         fontFamily={PLAIN_LOGIC_THEME.typography.monoFont}
       >
         {Math.round(clamped * 100)}%
       </text>
-      <rect x={16} y={38} width={width - 32} height={10} rx={5} fill="rgba(148, 163, 184, 0.18)" />
-      <rect x={16} y={38} width={(width - 32) * clamped} height={10} rx={5} fill={color} />
+      <rect
+        x={16}
+        y={38}
+        width={width - 32}
+        height={10}
+        rx={5}
+        fill={palette.isDark ? 'rgba(148, 163, 184, 0.18)' : '#E2E8F0'}
+      />
+      <rect x={16} y={38} width={(width - 32) * clamped} height={10} rx={5} fill={resolvedColor} />
     </g>
   );
 };
