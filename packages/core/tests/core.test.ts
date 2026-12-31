@@ -12,6 +12,8 @@ import {
   secondsToFrames,
   EpisodeManifestSchema,
   SceneSchema,
+  SubtitleCueSchema,
+  getActiveSubtitle,
 } from '../src/index';
 
 describe('VIDEO_CONFIG and frame conversions', () => {
@@ -100,5 +102,19 @@ describe('One Scene = One Idea schema enforcement', () => {
     };
 
     expect(() => SceneSchema.parse(cluttered)).toThrow();
+  });
+});
+
+describe('Subtitle cue lookup and validation', () => {
+  const cues = [
+    SubtitleCueSchema.parse({ id: 's1', startSec: 0, endSec: 3.5, text: 'First line.' }),
+    SubtitleCueSchema.parse({ id: 's2', startSec: 4.0, endSec: 7.5, text: 'Second line.' }),
+  ];
+
+  it('finds active subtitle via binary search and returns undefined in gaps', () => {
+    expect(getActiveSubtitle(cues, 1.2)?.id).toBe('s1');
+    expect(getActiveSubtitle(cues, 3.7)).toBeUndefined();
+    expect(getActiveSubtitle(cues, 5.0)?.id).toBe('s2');
+    expect(getActiveSubtitle(cues, 8.0)).toBeUndefined();
   });
 });

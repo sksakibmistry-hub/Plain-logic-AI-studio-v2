@@ -1,0 +1,106 @@
+name: Render Episode Video
+
+on:
+  workflow_dispatch:
+    inputs:
+      composition_id:
+        description: "Remotion composition ID to render"
+        required: true
+        default: "Ep01RenewableEnergy"
+        type: string
+      output_filename:
+        description: "Optional MP4 filename inside cloud-render/out/ (defaults to <composition_id>.mp4)"
+        required: false
+        default: ""
+        type: string
+      start_frame:
+        description: "Optional start frame (inclusive)"
+        required: false
+        default: ""
+        type: string
+      end_frame:
+        description: "Optional end frame (inclusive)"
+        required: false
+        default: ""
+        type: string
+
+jobs:
+  render:
+    name: Cloud Render MP4 (1080p30)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "pnpm"
+
+      - name: Install workspace dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Verify types and unit tests
+        run: |
+          pnpm typecheck
+          pnpm test
+
+      - name: Install cloud-render dependencies
+        run: pnpm --dir cloud-render install
+
+      - name: Install Linux dependencies for Chrome Headless Shell
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libnss3 \
+            libdbus-1-3 \
+            libatk1.0-0 \
+            libasound2t64 \
+            libxrandr2 \
+            libxkbcommon-dev \
+            libxfixes3 \
+            libxcomposite1 \
+            libxdamage1 \
+            libgbm-dev \
+            libgl1 \
+            libegl1
+
+      - name: Ensure Remotion headless browser
+        run: pnpm --dir cloud-render exec remotion browser ensure
+
+      - name: Render MP4 with cloud-render
+        env:
+          COMPOSITION_ID: ${{ inputs.composition_id }}
+          OUTPUT_FILENAME: ${{ inputs.output_filename }}
+          START_FRAME: ${{ inputs.start_frame }}
+          END_FRAME: ${{ inputs.end_frame }}
+        run: |
+          node -e '
+            const compId = (process.env.COMPOSITION_ID || "Ep01RenewableEnergy").trim();
+            if (!/^[A-Za-z0-9_-]+$/.test(compId)) {
+              throw new Error(`Invalid composition_id: ${compId}`);
+            }
+            let outName = (process.env.OUTPUT_FILENAME || "").trim() || `${compId}.mp4`;
+            outName = outName.replace(/[^A-Za-z0-9._-]/g, "_");
+            if (!outName.endsWith(".mp4")) outName += ".mp4";
+            const fs = require("node:fs");
+            fs.appendFileSync(
+              process.env.GITHUB_ENV,
+              `SAFE_COMP_ID=${compId}\nSAFE_OUT_PATH=./out/${outName}\nSAFE_ARTIFACT_NAME=${outName}\n`,
+            );
+          '
+          COMPOSITION_ID="${SAFE_COMP_ID}" OUTPUT_PATH="${SAFE_OUT_PATH}" pnpm --dir cloud-render render
+
+      - name: Upload rendered MP4 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.SAFE_ARTIFACT_NAME }}
+          path: cloud-render/out/${{ env.SAFE_ARTIFACT_NAME }}
+          if-no-files-found: error
+          retention-days: 14
