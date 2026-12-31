@@ -52,7 +52,7 @@ jobs:
           pnpm test
 
       - name: Install cloud-render dependencies
-        run: pnpm --dir cloud-render install
+        run: npm install --prefix cloud-render --no-audit --no-fund
 
       - name: Install Linux dependencies for Chrome Headless Shell
         run: |
@@ -72,7 +72,7 @@ jobs:
             libegl1
 
       - name: Ensure Remotion headless browser
-        run: pnpm --dir cloud-render exec remotion browser ensure
+        run: npm --prefix cloud-render exec -- remotion browser ensure
 
       - name: Render MP4 with cloud-render
         env:
@@ -95,7 +95,7 @@ jobs:
               `SAFE_COMP_ID=${compId}\nSAFE_OUT_PATH=./out/${outName}\nSAFE_ARTIFACT_NAME=${outName}\n`,
             );
           '
-          COMPOSITION_ID="${SAFE_COMP_ID}" OUTPUT_PATH="${SAFE_OUT_PATH}" pnpm --dir cloud-render render
+          COMPOSITION_ID="${SAFE_COMP_ID}" OUTPUT_PATH="${SAFE_OUT_PATH}" npm --prefix cloud-render run render
 
       - name: Upload rendered MP4 artifact
         uses: actions/upload-artifact@v4
