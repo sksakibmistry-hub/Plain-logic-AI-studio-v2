@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { bundle } from '@remotion/bundler';
-import { renderMedia, selectComposition } from '@remotion/renderer';
+import { ensureBrowser, renderMedia, selectComposition } from '@remotion/renderer';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const entryPoint = path.resolve(__dirname, '../packages/rigs/src/entry.ts');
@@ -23,6 +23,8 @@ const frameRange =
     ? [startFrame, endFrame]
     : undefined;
 
+await ensureBrowser({ logLevel: 'info' });
+
 const serveUrl = await bundle({
   entryPoint,
   publicDir,
@@ -33,6 +35,7 @@ const composition = await selectComposition({
   id: compositionId,
 });
 
+let lastLoggedPct = -5;
 await renderMedia({
   composition,
   serveUrl,
@@ -42,6 +45,13 @@ await renderMedia({
   outputLocation,
   chromiumOptions: {
     gl: 'swangle',
+  },
+  onProgress: ({ progress }) => {
+    const pct = Math.floor(progress * 100);
+    if (pct >= lastLoggedPct + 5 || pct === 100) {
+      lastLoggedPct = pct;
+      console.log(`Render progress: ${pct}%`);
+    }
   },
   ...(frameRange ? { frameRange } : {}),
 });

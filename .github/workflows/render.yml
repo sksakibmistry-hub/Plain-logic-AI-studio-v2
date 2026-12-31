@@ -71,9 +71,6 @@ jobs:
             libgl1 \
             libegl1
 
-      - name: Ensure Remotion headless browser
-        run: npm --prefix cloud-render exec -- remotion browser ensure
-
       - name: Render MP4 with cloud-render
         env:
           COMPOSITION_ID: ${{ inputs.composition_id }}
